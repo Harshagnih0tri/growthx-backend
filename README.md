@@ -9,7 +9,9 @@ FastAPI backend for GrowthX, a personal growth and habit-tracking app. Handles a
 
 **Live API:** https://growthx-backend-2ihu.onrender.com (interactive docs at `/docs`)
 **Frontend repo:** https://github.com/Harshagnih0tri/GrowthX
-**Live app:** https://growthxhabittracker.netlify.app/
+**Try it:** [open the demo](https://harshagnih0tri.github.io/GrowthX/?demo=1), no sign-up needed. The first load can take a minute, because the free server sleeps when idle.
+
+![The assistant answering from an uploaded plan](https://raw.githubusercontent.com/Harshagnih0tri/GrowthX/main/docs/assistant.jpg)
 
 ## Features
 
@@ -20,7 +22,12 @@ FastAPI backend for GrowthX, a personal growth and habit-tracking app. Handles a
 - Dashboard aggregation endpoint
 - User profile
 - AI assistant: Groq-powered chat, conversation history, document upload with embedding-based retrieval so the assistant can answer from a user's own uploaded documents
+- Demo accounts: `POST /auth/demo` opens a private account with sample data that is deleted after a day
 - Alembic-managed PostgreSQL schema
+
+## How well does retrieval work?
+
+I tested it with 20 questions about a sample document. The answer was in the top three chunks for 14 of them. After I changed the chunking to follow paragraphs and sentences, it was 20 of 20. The [evaluation](evals/README.md) has the method and its limits.
 
 ## Tech stack
 
@@ -75,7 +82,7 @@ createdb growthx_test
 pytest
 ```
 
-They cover login and tokens, keeping one user's habits hidden from another, and choosing the three closest chunks for RAG. GitHub Actions runs them on every push.
+They cover login and tokens, keeping one user's habits hidden from another, demo accounts, chunking, and choosing the three closest chunks for RAG. GitHub Actions runs them on every push.
 
 ## Environment variables
 
