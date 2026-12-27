@@ -1,0 +1,57 @@
+TWELVE WEEK PLAN
+
+Why I wrote this. Last year I tried to change everything in one week and quit by the third. This time each change is small, and every four weeks I review what worked. The review happens on the last Sunday of the month, after breakfast, and takes about half an hour. I only change two things at each review.
+
+GYM
+
+I train four days a week. Monday is chest and triceps, Tuesday is back and biceps, Thursday is legs, and Saturday is shoulders and core. Wednesday, Friday and Sunday are rest days, but I still walk for at least twenty five minutes on them.
+
+The main lift on Monday is the bench press, five sets of five. I start at 50 kilos and add 2.5 kilos every week that I finish all the sets. If I miss reps two weeks in a row, I drop the weight by ten percent and build up again. After the bench press I do incline dumbbell press and cable pushdowns, three sets of twelve each.
+
+Tuesday starts with pull ups. I can do six clean ones now and the target is twelve by the end of week twelve. When I cannot finish a set, I use the green resistance band for the last reps. Then barbell rows at 40 kilos and hammer curls.
+
+Thursday is squats, three sets of eight at 60 kilos. My left knee feels stiff when I skip the warm up, so I always do ten minutes on the cycle and two light sets first. I finish with Romanian deadlifts and calf raises. I do not run on the day after legs.
+
+Saturday is overhead press at 30 kilos, lateral raises and planks. I hold the plank for ninety seconds, three times. If I am short on time, I drop the lateral raises and keep everything else.
+
+FOOD
+
+The daily target is 130 grams of protein and about 2600 calories. Breakfast is four eggs, oats and a banana. Lunch is dal, rice, curd and a big salad. Dinner is paneer or chicken with two rotis. I stop eating three hours before I sleep.
+
+The snack at five in the evening is roasted chana and buttermilk. On training days I add a scoop of whey in milk within an hour of finishing. I take five grams of creatine every day, including rest days, and it does not matter at what time.
+
+I drink three litres of water a day. One bottle is finished before ten in the morning, because I forget to drink once work starts. Coffee is limited to two cups and never after three in the afternoon.
+
+One meal a week is free, usually Saturday dinner with friends. I do not count calories for it and I do not try to make up for it the next day.
+
+SLEEP
+
+Lights are off by eleven thirty and the alarm is at seven, so I get seven and a half hours. The phone charges in the kitchen, not next to the bed. If I am still awake after twenty minutes, I get up and read a paper book until I feel sleepy.
+
+On weekends I am allowed to wake up one hour later, not more. A long nap ruins the night, so naps are twenty minutes and only before four in the afternoon.
+
+STUDY
+
+I study for three hours a day in two blocks. The first block is from eight to ten in the morning and is for the hardest topic. The second is from six to seven in the evening and is only for revision. I use a timer with fifty minutes of work and ten minutes of break.
+
+Weeks one to three are arrays, strings and hash maps. Weeks four to six are linked lists, stacks, queues and trees. Weeks seven to nine are graphs and heaps. Weeks ten to twelve are dynamic programming and mock interviews. I solve three problems a day and write down the pattern behind each one.
+
+A problem that I could not solve goes into a red list. I try it again after three days, then after ten days, and it leaves the list only when I solve it twice without help. If I am stuck for thirty minutes, I read the first hint, not the full solution.
+
+For system design I read one chapter every Wednesday and draw the diagram from memory the next morning. The first four topics are caching, load balancing, database indexes and message queues.
+
+For projects, Friday evening is for reading my own old code. I pick one file and explain it aloud as if an interviewer were asking. Anything that I cannot explain gets a note and is fixed on the weekend.
+
+WORK AND MONEY
+
+I send five job applications before lunch and ten direct messages after it. Every message mentions one specific thing about the company. I follow up once after six days, and after that I move on.
+
+Food and travel together have a limit of nine thousand rupees a month. I check the spending every Sunday night. If I cross the limit by the twentieth, eating out stops until the next month.
+
+WHEN THINGS GO WRONG
+
+If I miss one day, I do nothing special and continue the next day. If I miss three days in a row, I restart with half the load for a week. When I am ill, I stop training completely and come back only after two full days without fever.
+
+On a day with no energy I do the minimum version: a ten minute walk, one easy problem and the full water target. The minimum still counts as a day in the streak.
+
+The reward for finishing week six is a new pair of running shoes. The reward for finishing week twelve is a three day trip to the hills.
