@@ -13,3 +13,8 @@ class DocumentRead(BaseModel):
     chunk_count: int
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class SearchResult(BaseModel):
+    content: str
+    score: float
