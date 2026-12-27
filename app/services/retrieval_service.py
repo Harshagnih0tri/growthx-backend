@@ -21,8 +21,8 @@ def _cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-8))
 
 
-def retrieve_relevant_chunks(db: Session, current_user: User, query: str) -> list[DocumentChunk]:
-    """Return the top-K most relevant chunks (from this user's documents only) for a query."""
+def search_chunks(db: Session, current_user: User, query: str) -> list[tuple[DocumentChunk, float]]:
+    """Return the top-K chunks (from this user's documents only) with their similarity scores."""
     chunks = get_chunks_by_user(db, current_user.id)
     if not chunks:
         return []
@@ -35,4 +35,9 @@ def retrieve_relevant_chunks(db: Session, current_user: User, query: str) -> lis
     ]
     scored.sort(key=lambda pair: pair[1], reverse=True)
 
-    return [chunk for chunk, _score in scored[:TOP_K]]
+    return scored[:TOP_K]
+
+
+def retrieve_relevant_chunks(db: Session, current_user: User, query: str) -> list[DocumentChunk]:
+    """Return only the top-K chunks, for use in a prompt."""
+    return [chunk for chunk, _score in search_chunks(db, current_user, query)]
