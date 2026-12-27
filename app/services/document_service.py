@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from fastapi import UploadFile, HTTPException, status
 from pypdf import PdfReader
 import io
+import re
 
 from app.models.user import User
 from app.repositories.document_repository import (
@@ -14,7 +15,8 @@ from app.repositories.document_repository import (
 from app.services.embedding_service import embed_texts
 from app.schemas.document import DocumentRead
 
-CHUNK_SIZE = 500  # characters per chunk — simple fixed-size splitting, no overlap tuning
+CHUNK_SIZE = 500  # most characters in one chunk
+HEADING_SIZE = 60  # a short line with no full stop is treated as a heading
 
 
 def _extract_text(file_bytes: bytes) -> str:
@@ -24,10 +26,41 @@ def _extract_text(file_bytes: bytes) -> str:
     return "\n".join(pages_text)
 
 
+def _split_sentences(paragraph: str) -> list[str]:
+    """Split a paragraph into sentences, cutting only a sentence that is longer than a whole chunk."""
+    sentences = re.split(r"(?<=[.!?])\s+", " ".join(paragraph.split()))
+    return [s[i : i + CHUNK_SIZE] for s in sentences for i in range(0, len(s), CHUNK_SIZE)]
+
+
 def _chunk_text(text: str) -> list[str]:
-    """Split text into fixed-size chunks, dropping empty/whitespace-only ones."""
-    raw_chunks = [text[i : i + CHUNK_SIZE] for i in range(0, len(text), CHUNK_SIZE)]
-    return [c.strip() for c in raw_chunks if c.strip()]
+    """Split text into chunks that follow paragraphs and never cut a sentence in half.
+
+    Cutting every 500 characters mixed two topics in one chunk, so its embedding matched
+    neither of them well. See evals/README.md for the scores before and after.
+    """
+    chunks: list[str] = []
+    heading = ""
+    for paragraph in re.split(r"\n\s*\n", text):
+        sentences = _split_sentences(paragraph)
+        if not sentences:
+            continue
+
+        # Keep a heading with the paragraph below it.
+        if len(sentences) == 1 and len(sentences[0]) <= HEADING_SIZE and sentences[0][-1] not in ".!?":
+            heading = f"{heading} {sentences[0]}".strip()
+            continue
+
+        current, heading = heading, ""
+        for sentence in sentences:
+            if current and len(current) + 1 + len(sentence) > CHUNK_SIZE:
+                chunks.append(current)
+                current = ""
+            current = f"{current} {sentence}".strip()
+        chunks.append(current)
+
+    if heading:
+        chunks.append(heading)
+    return chunks
 
 
 def upload_document(db: Session, current_user: User, file: UploadFile) -> DocumentRead:

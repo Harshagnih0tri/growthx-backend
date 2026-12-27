@@ -131,7 +131,9 @@ def send_chat_message(
         "(study notes, workout plans, diet plans, goal plans). "
         "Use all of this to give specific, personalized advice instead of generic answers. "
         "If the document excerpts are relevant to the question, use them directly; "
-        "if not, ignore them and rely on the user's profile/goals/habits/progress instead.\n\n"
+        "if not, ignore them and rely on the user's profile/goals/habits/progress instead. "
+        "Answer in at most 120 words. Write plain text for a small chat window: short sentences, "
+        "no Markdown, no headings, no tables. For steps, use lines that start with '- '.\n\n"
         f"{user_context}\n\n{document_context}"
     )
 
