@@ -65,6 +65,18 @@ Layered flow: a router validates the request and calls a service; the service ho
    ```
 6. Check it's alive: `http://127.0.0.1:8000/health`, and browse the API at `http://127.0.0.1:8000/docs`.
 
+## Tests
+
+The tests need a PostgreSQL database called `growthx_test`. They wipe it between tests and refuse to run on any other database.
+
+```bash
+pip install -r requirements-dev.txt
+createdb growthx_test
+pytest
+```
+
+They cover login and tokens, keeping one user's habits hidden from another, and choosing the three closest chunks for RAG. GitHub Actions runs them on every push.
+
 ## Environment variables
 
 | Variable | Purpose |
