@@ -61,7 +61,7 @@ Layered flow: a router validates the request and calls a service; the service ho
    ```bash
    pip install -r requirements.txt
    ```
-3. Create a `.env` file (see **Environment variables** below).
+3. Copy `.env.example` to `.env` and fill in your values (see **Environment variables** below).
 4. Run migrations:
    ```bash
    alembic upgrade head
